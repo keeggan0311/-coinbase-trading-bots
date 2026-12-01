@@ -4,9 +4,9 @@ Picks the strongest already-eligible USD pair exhibiting a volume-backed
 price breakout. Concentrated exposure amplifies losses as well as gains.
 Stop and trailing exits are only simulated on periodic quotes.
 """
-STOP_LOSS = 0.25
-TRAILING_ACTIVATION = 0.20
-TRAILING_DISTANCE = 0.12
+STOP_LOSS = 0.12
+TRAILING_ACTIVATION = 0.10
+TRAILING_DISTANCE = 0.05
 DAILY_LOSS_PAUSE = 300.0  # Paper-only; unlike other bots' $30 limit
 
 def signal(f):

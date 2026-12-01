@@ -222,6 +222,11 @@ def update_risk(name,bot,quotes,cfg,source='REST'):
         why = ('stop threshold' if loss <= -stop else
                'trailing profit' if peak >= activation and
                  q['bid'] <= pos['highest_bid']*(1-distance) else None)
+        max_hours = cfg.get('max_hold_hours', {}).get(name)
+        if not why and max_hours:
+            entered = datetime.fromisoformat(pos['entered'].replace('Z', '+00:00'))
+            if (datetime.now(timezone.utc) - entered).total_seconds() >= max_hours * 3600:
+                why = 'maximum holding time'
         if why:
             reason = ('WS ' + why) if source == 'WS' else why
             pnl = exit_position(name,bot,pair,q,cfg,reason)
